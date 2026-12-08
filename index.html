@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 Reasons Why I Love You</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ overflow:hidden;
+ background:radial-gradient(ellipse at center,#28143c,#10091d 75%);
+ color:#e8c58a;
+ font-family:Georgia,serif;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+}
+h2{
+ font-size:17px;
+ letter-spacing:5px;
+ font-weight:normal;
+ color:#d9b77d;
+ margin:0 0 35px;
+}
+.stage{
+ position:relative;
+ width:min(94vw,440px);
+ aspect-ratio:1;
+}
+canvas{
+ width:100%;
+ height:100%;
+}
+.center{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ pointer-events:none;
+ padding:25%;
+}
+.small{
+ font-size:9px;
+ letter-spacing:4px;
+ color:#b8956b;
+ margin-bottom:13px;
+}
+.main{
+ font-size:clamp(17px,5vw,25px);
+ line-height:1.5;
+ color:#f3d9ac;
+ text-shadow:0 0 15px #d6a75b55;
+}
+.number{
+ font-size:12px;
+ letter-spacing:3px;
+ margin-top:15px;
+ color:#b99870;
+}
+button{
+ margin-top:28px;
+ padding:13px 35px;
+ border:1px solid #c7a36e;
+ border-radius:30px;
+ background:transparent;
+ color:#e9c58b;
+ font-family:Georgia,serif;
+ letter-spacing:3px;
+ font-size:12px;
+}
+button:active{
+ background:#a17b4b44;
+}
+.footer{
+ margin-top:17px;
+ font-size:10px;
+ letter-spacing:3px;
+ color:#806b83;
+}
+</style>
+</head>
+<body>
+
+<h2>FOR SOMEONE SPECIAL</h2>
+
+<div class="stage">
+ <canvas id="art" width="800" height="800"></canvas>
+ <div class="center">
+  <div class="small">100 REASONS</div>
+  <div class="main" id="message">
+   Why I<br>Love You
+  </div>
+  <div class="number" id="number">∞</div>
+ </div>
+</div>
+
+<button id="next">DISCOVER ❤️</button>
+<div class="footer">MADE WITH LOVE</div>
+
+<script>
+const canvas=document.getElementById("art");
+const ctx=canvas.getContext("2d");
+
+const messages=[
+"Your beautiful smile",
+"Your kind heart",
+"Your beautiful eyes",
+"Your lovely voice",
+"The way you laugh",
+"Your personality",
+"Your kindness",
+"Your little habits",
+"The way you talk",
+"Your honesty",
+"You make me smile",
+"You are unique",
+"Your warm heart",
+"Your beautiful soul",
+"Your presence",
+"Your sense of humor",
+"Your dreams",
+"Your sincerity",
+"Your tenderness",
+"Your little surprises",
+"Your intelligence",
+"Your energy",
+"The way you see the world",
+"Your courage",
+"Your sweetness",
+"Your thoughtful words",
+"Your natural charm",
+"Your individuality",
+"Your happiness",
+"Your imagination",
+"Your patience",
+"Your strength",
+"Your optimism",
+"Your creativity",
+"Your lovely messages",
+"Your attention",
+"Your beautiful thoughts",
+"Your gentle nature",
+"Your originality",
+"Your bright personality",
+"You inspire me",
+"You make days brighter",
+"Your confidence",
+"Your dreams matter",
+"Your little jokes",
+"Your caring nature",
+"Your beautiful character",
+"Your warmth",
+"Your way of being yourself",
+"Simply because you're you"
+];
+
+let rotation=0;
+let current=-1;
+let target=0;
+
+function line(x1,y1,x2,y2,color,width){
+ ctx.beginPath();
+ ctx.moveTo(x1,y1);
+ ctx.lineTo(x2,y2);
+ ctx.strokeStyle=color;
+ ctx.lineWidth=width;
+ ctx.stroke();
+}
+
+function draw(time){
+ ctx.clearRect(0,0,800,800);
+
+ ctx.save();
+ ctx.translate(400,400);
+ ctx.rotate(rotation);
+
+ // Outer circles
+ for(let r of [145,165,190,215,235,260,285,310]){
+  ctx.beginPath();
+  ctx.arc(0,0,r,0,Math.PI*2);
+  ctx.strokeStyle="#c39b6440";
+  ctx.lineWidth=1;
+  ctx.stroke();
+ }
+
+ // Golden radial ornaments
+ for(let i=0;i<100;i++){
+  const a=i*Math.PI*2/100;
+  const wave=Math.sin(time/900+i*.2)*8;
+
+  const inner=215;
+  const outer=290+wave;
+
+  const x1=Math.cos(a)*inner;
+  const y1=Math.sin(a)*inner;
+  const x2=Math.cos(a)*outer;
+  const y2=Math.sin(a)*outer;
+
+  line(x1,y1,x2,y2,
+   i%5===0?"#e5c083":"#9d7757",
+   i%5===0?2:1);
+
+  if(i%2===0){
+   const x=Math.cos(a)*(outer+12);
+   const y=Math.sin(a)*(outer+12);
+
+   ctx.beginPath();
+   ctx.arc(x,y,i%5===0?3:1.5,0,Math.PI*2);
+   ctx.fillStyle="#e8c68d";
+   ctx.fill();
+  }
+ }
+
+ // Decorative petals
+ for(let i=0;i<40;i++){
+  const a=i*Math.PI*2/40;
+  ctx.save();
+  ctx.rotate(a);
+  ctx.beginPath();
+  ctx.ellipse(0,-190,8,25,0,0,Math.PI*2);
+  ctx.strokeStyle="#b58b5b99";
+  ctx.lineWidth=1;
+  ctx.stroke();
+  ctx.restore();
+ }
+
+ // Small stars
+ for(let i=0;i<120;i++){
+  const a=i*2.399;
+  const r=160+(i%17)*9;
+  const x=Math.cos(a)*r;
+  const y=Math.sin(a)*r;
+  ctx.beginPath();
+  ctx.arc(x,y,1.2,0,Math.PI*2);
+  ctx.fillStyle="#f3d7a5";
+  ctx.fill();
+ }
+
+ ctx.restore();
+
+ // Central golden border
+ ctx.beginPath();
+ ctx.arc(400,400,140,0,Math.PI*2);
+ ctx.strokeStyle="#d2aa6e88";
+ ctx.lineWidth=1.5;
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.arc(400,400,135,0,Math.PI*2);
+ ctx.strokeStyle="#8e6a5266";
+ ctx.stroke();
+
+ rotation+=0.0008;
+ requestAnimationFrame(draw);
+}
+
+function reveal(){
+ current=(current+1)%messages.length;
+
+ document.getElementById("message").textContent=
+ messages[current];
+
+ document.getElementById("number").textContent=
+ String(current+1).padStart(2,"0")+" / 100";
+}
+
+document.getElementById("next").addEventListener("click",reveal);
+
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
